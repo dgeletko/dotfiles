@@ -90,7 +90,9 @@ keys = [
     Key([mod], "r", lazy.spawn("rofi -modi drun -show drun -show-icons"), desc="Open run prompt"),
     Key([mod], "b", lazy.spawn("x-www-browser"), desc="open web browser"),
     Key([mod], "e", lazy.spawn(fm), desc="open file manager"),
-    Key([mod], "v", lazy.spawn("virtualbox -style gtk2"), desc="open virtualbox"),
+    Key([mod], "p", lazy.spawn("maim -s | xclip -selection clipboard -t image/png", shell=True), desc="image selection to clipboard"),
+    #Key([mod], "v", lazy.spawn("virtualbox -style gtk2"), desc="open virtualbox"),
+    Key([mod], "v", lazy.spawn("vmware"), desc="open vmware"),
     # Toggle screens
     Key([mod], "o", lazy.next_screen(), desc="Focus next monitor"),
     Key([mod], "s", lazy.display_kb(), desc="Display keybindings"),
@@ -127,11 +129,13 @@ for i in groups:
 groups.append(
     ScratchPad("scratchpad", [
         DropDown("music", ["kitty", "--class=cmus", "-e", "cmus"], height=0.50),
+        DropDown("mixer", "pavucontrol", height=0.50, opacity=0.9),
     ]),
 )
 keys.extend(
     [
         Key([], "F10", lazy.group["scratchpad"].dropdown_toggle("music")),
+        Key([], "F11", lazy.group["scratchpad"].dropdown_toggle("mixer")),
     ]
 )
 
@@ -298,6 +302,11 @@ wl_input_rules = None
 # We choose LG3D to maximize irony: it is a 3D non-reparenting WM written in
 # java that happens to be on java's whitelist.
 wmname = "LG3D"
+
+@hook.subscribe.screen_change
+def restart_on_randr(event):
+    subprocess.run(["autorandr", "--change"])
+    lazy.reload_config()
 
 @hook.subscribe.screens_reconfigured
 def fix_backbround():
