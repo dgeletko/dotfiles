@@ -157,13 +157,14 @@ layouts = [
 ]
 
 widget_defaults = dict(
-    font="fira code bold",
-    fontsize=11,
+    #font="Ubuntu Bold",
+    font="FiraCode Nerd Font SemiBold",
+    fontsize=10,
     padding=2,
 )
 extension_defaults = widget_defaults.copy()
 
-reconfigure_screens = True
+#reconfigure_screens = True
 
 screens = [
     Screen(
