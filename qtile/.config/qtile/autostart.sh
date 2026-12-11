@@ -5,7 +5,7 @@
 #done
 autorandr --change
 
-picom --config ~/.config/picom/picom.conf &
+picom --config ~/.config/picom/picom.conf --daemon
 lxpolkit &
 light-locker &
 xrdb ~/.Xresources
